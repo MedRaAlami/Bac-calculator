@@ -1,100 +1,146 @@
-# 🎓 Moroccan Baccalaureate Grade Calculator (CLI)
+# Moroccan Baccalaureate Grade Calculator
 
-## 📌 Overview
+A Python CLI application that calculates the Moroccan Baccalaureate final average based on regional exams, national exams, and continuous assessment.
 
-A Python command-line tool that simulates the **Moroccan Baccalaureate (Bac)** final average.
+## Overview
+
+The calculator helps Moroccan students estimate their final Baccalaureate results by reproducing the weighted grading structure.
 
 It calculates:
+- Regional examination average (1BAC)
+- National examination average (2BAC)
+- Continuous assessment average (CC)
+- Overall Baccalaureate average
+- Final result classification
 
-* 📘 Regional exam (1BAC)
-* 📗 National exam (2BAC)
-* 📊 Continuous assessment (CC)
+## Supported Academic Pathways
 
-Then determines:
+### First-Year Baccalaureate (1BAC)
 
-* 🎯 Final average (**Moyenne Générale**)
-* 🏅 Result classification (Pass, Merit, Distinction, etc.)
+- Sciences
+- Economics and Management Sciences
+- Science and Technology
 
----
+### Second-Year Baccalaureate (2BAC)
 
-## 🎯 Purpose
+**Mathematical Sciences**
+- Mathematical Sciences A
+- Mathematical Sciences B
+- Switch to Physical Sciences
 
-* Help Moroccan students estimate their Bac results
-* Provide a clear simulation of the grading system
-* Practice Python using real-world logic
+**Experimental Sciences**
+- Physical Sciences
+- Life and Earth Sciences
+- Agronomic Sciences
 
----
+**Economics and Management**
+- Economic Sciences
+- Accounting and Management Sciences
 
-## ⚙️ Features
+**Science and Technology**
+- Electrical Engineering
+- Mechanical Engineering
 
-* Supports all major streams:
+## Features
 
-  * Sciences (Math, Experimental, Technology)
-  * Economics & Management
-* Weighted subject calculations
-* Input validation (no crashes)
-* Detects 0 in national exams (→ remedial)
-* Clean and user-friendly CLI experience
+- Weighted regional and national grade calculations.
+- Support for all implemented academic pathways.
+- Input validation with retry handling.
+- Student information collection.
+- Continuous assessment through direct entry or semester averages.
+- Detection of zero grades in national examination subjects.
+- Automatic remedial-exam condition when a national subject receives zero.
+- Final result classification.
+- Import-safe execution through a main entry point.
 
----
+## Calculation Formula
 
-## 🧮 Formula
+The overall average is calculated as:
 
-Moyenne Générale = ((2 × National) + Regional + CC) / 4
+`Overall Average = ((2 × National) + Regional + CC) / 4`
 
----
+The weighting is:
+- National examination: 50%
+- Regional examination: 25%
+- Continuous assessment: 25%
 
-## 🧠 Result Classification
+## Result Classification
 
-| Average  | Result           |
-| -------- | ---------------- |
-| ≥ 16     | High Distinction |
-| 14 – <16 | Distinction      |
-| 12 – <14 | Merit            |
-| 10 – <12 | Pass             |
-| 7 – <10  | Remedial         |
-| < 7      | Repeat           |
+| Overall Average | Classification |
+|---|---|
+| 16 or above | High Distinction |
+| 14 to below 16 | Distinction |
+| 12 to below 14 | Merit |
+| 10 to below 12 | Pass |
+| 7 to below 10 | Remedial |
+| Below 7 | Repeat the second year |
 
-⚠️ Any 0 in national exams → automatic remedial
+**Important:** A zero in any national examination subject triggers the remedial-exam condition, regardless of the calculated overall average.
 
----
+## Requirements
 
-## 🚀 How to Run
+- Python 3 (tested with Python 3.12.3)
+- No external Python packages required
+
+## How to Run
+
+Clone the repository:
 
 ```bash
-python bac_calculator.py
+git clone https://github.com/MedRaAlami/Bac-calculator.git
+cd Bac-calculator
 ```
 
----
+Run the application:
 
-## 📦 Requirements
+```bash
+python3 bac_calcul.py
+```
 
-* Python 3.x
-* No external libraries required
-
----
-
-## 🧪 Example
+## Project Structure
 
 ```text
-Enter your first name: Mohamed
-Enter your last name: El Alami
-...
-Your overall baccalaureate average is: 14.32
-Distinction
+Bac-calculator/
+├── bac_calcul.py
+├── bac_path_tree.mmd
+├── README.md
+├── .gitignore
+└── tests/
+    ├── __init__.py
+    └── test_validation.py
 ```
 
----
+## Testing
 
-## 🔧 Future Improvements
+The application has been manually tested across:
+- All implemented national specialization paths.
+- Regional calculation paths.
+- Input validation scenarios.
+- Zero-grade detection.
+- Classification boundaries.
+- Complete calculation workflows.
 
-* GUI version (Tkinter / Web)
-* Export results to file
-* Multilingual support (FR / AR / EN)
+## Running tests
 
----
+The project includes an automated test suite using Python's built-in `unittest` framework.
 
-## 👨‍💻 Author
+To run all tests from the project root:
+
+```bash
+python3 -m unittest -v
+```
+
+The suite covers input validation, student information, regional and national BAC calculations, and overall result classification.
+
+## Future Improvements
+
+- Expand automated test coverage with additional edge cases and integration tests.
+- French and Arabic language support.
+- Export results to a file.
+- Graphical user interface.
+
+## Author
 
 Mohamed Rayan El Alami
-Casablanca, Morocco
+
+GitHub: [MedRaAlami](https://github.com/MedRaAlami)
