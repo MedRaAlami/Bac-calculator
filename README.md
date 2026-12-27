@@ -79,7 +79,7 @@ The weighting is:
 
 ## Requirements
 
-- Python 3.12 or newer (tested with Python 3.12.3)
+- Python 3 (tested with Python 3.12.3)
 - No external Python packages required
 
 ## How to Run
@@ -104,7 +104,10 @@ Bac-calculator/
 ├── bac_calcul.py
 ├── bac_path_tree.mmd
 ├── README.md
-└── .gitignore
+├── .gitignore
+└── tests/
+    ├── __init__.py
+    └── test_validation.py
 ```
 
 ## Testing
