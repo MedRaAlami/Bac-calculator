@@ -1,0 +1,68 @@
+flowchart TD
+    A([Start]) --> B[Enter first and last name]
+    B --> C{1BAC major}
+
+    C -->|1| D[Science]
+    C -->|2| E[Economics and Management Sciences]
+    C -->|3| F[Science and Technology]
+
+    D --> G[Regional: French + History/Geography]
+    E --> H[Regional: French + History/Geography]
+    F --> I[Regional: French only]
+
+    G --> J[Common regional: Islamic Studies + Arabic]
+    H --> J
+    I --> J
+
+    J --> K{2BAC major path}
+
+    K -->|Science| L{First-year science major}
+    K -->|Economics| U{Economics stream}
+    K -->|Technology| X{Technology stream}
+
+    L -->|Mathematical Sciences| M{Second-year choice}
+    L -->|Experimental Sciences| N{Experimental stream}
+
+    M -->|Stay in Mathematical Sciences| O{SM stream}
+    M -->|Switch to Physical Sciences| P[Math + Physics/Chemistry + SVT]
+
+    O -->|SM A| Q[Math + Physics/Chemistry + SVT]
+    O -->|SM B| R[Math + Physics/Chemistry + Engineering Science]
+
+    N -->|Physical Sciences| S[Math + Physics/Chemistry + SVT]
+    N -->|Life and Earth Sciences| T[Math + Physics/Chemistry + SVT]
+    N -->|Agronomic Sciences| T2[Math + Physics/Chemistry + SVT + Plant/Animal Sciences]
+
+    U -->|Economic Sciences| V[Math + Accounting/Financial Math + General Economics/Statistics + Enterprise Management]
+    U -->|Accounting Management Sciences| W[Math + Accounting/Financial Math + General Economics/Statistics + Enterprise Management]
+
+    X -->|Electrical| Y[Math + Physics/Chemistry + Engineering Science]
+    X -->|Mechanical| Z[Math + Physics/Chemistry + Engineering Science]
+
+    P --> AA[Common national: English + Philosophy]
+    Q --> AA
+    R --> AA
+    S --> AA
+    T --> AA
+    T2 --> AA
+    V --> AA
+    W --> AA
+    Y --> AA
+    Z --> AA
+
+    AA --> AB[Calculate national average]
+    AB --> AC{Any national subject = 0?}
+
+    AC -->|Yes| AD[Mark remedial exam condition]
+    AC -->|No| AE[No zero-grade restriction]
+
+    AD --> AF[Calculate overall average]
+    AE --> AF
+
+    AF --> AG{Zero national grade?}
+
+    AG -->|Yes| AH[Remedial exam]
+    AG -->|No| AI[Determine classification]
+
+    AH --> AJ([Display results])
+    AI --> AJ
