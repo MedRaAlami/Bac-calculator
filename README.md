@@ -117,9 +117,21 @@ The application has been manually tested across:
 - Classification boundaries.
 - Complete calculation workflows.
 
+## Running tests
+
+The project includes an automated test suite using Python's built-in `unittest` framework.
+
+To run all tests from the project root:
+
+```bash
+python3 -m unittest -v
+```
+
+The suite covers input validation, student information, regional and national BAC calculations, and overall result classification.
+
 ## Future Improvements
 
-- Automated unit and integration tests.
+- Expand automated test coverage with additional edge cases and integration tests.
 - French and Arabic language support.
 - Export results to a file.
 - Graphical user interface.
