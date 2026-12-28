@@ -88,14 +88,20 @@ For a more detailed view, see [`bac_path_tree.mmd`](bac_path_tree.mmd), which do
 
 The overall Baccalaureate average is calculated using the following formula:
 
-\[
+$$
 \text{Overall Average} =
-\frac{(2 \times \text{National Average})+\text{Regional Average}+\text{CC}}{4}
-\]
+\frac{2N + R + CC}{4}
+$$
 
 Where:
 
-| Component | Weight |
+- \(N\): National examination average.
+- \(R\): Regional examination average.
+- \(CC\): Continuous assessment average.
+
+The weighting of each component is:
+
+| **Component** | **Weight** |
 |---|---:|
 | National examination average | 50% |
 | Regional examination average | 25% |
@@ -103,9 +109,14 @@ Where:
 
 If the student provides two semester scores instead of a continuous assessment grade, the application calculates their average:
 
-\[
-CC = \frac{S1+S2}{2}
-\]
+$$
+CC = \frac{S1 + S2}{2}
+$$
+
+Where:
+
+- \(S1\): First semester score.
+- \(S2\): Second semester score.
 
 When semester scores are provided, their average is rounded to two decimal places. The overall Baccalaureate average is also rounded to two decimal places.
 
@@ -128,8 +139,7 @@ This describes the application's implemented logic and should not be interpreted
 
 ## Requirements
 
-- Python 3
-- Tested with Python 3.12.3
+- Python 3 (Tested with Python 3.12.3).
 - No external Python packages required.
 
 ## Installation
